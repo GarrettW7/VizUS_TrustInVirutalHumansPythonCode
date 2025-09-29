@@ -7,7 +7,10 @@ from dotenv import load_dotenv
 # load_dotenv()
 # GROQ_API_KEY = os.getenv('GROQ_API_KEY')
 # client = Groq(api_key=GROQ_API_KEY)
-client = groq.Client(api_key="")
+# Make sure to load your API key from an environment variable or .env file
+load_dotenv()
+GROQ_API_KEY = os.getenv('GROQ_API_KEY')
+client = groq.Client(api_key=GROQ_API_KEY)
 conversation_history = []
 
 def add_to_conversation(role, content):
@@ -41,10 +44,10 @@ def getSusansOpinion(message, historyList):
                 "role": "system",
                 "content": "You will never use quotation marks in your responses "
             },
-            {
-                "role": "system",
-                "content": "The chat history so far is: " + history
-            },
+            # {
+            #     "role": "system",
+            #     "content": "The chat history so far is: " + history
+            # },
             # Set a user message for the assistant to respond to.
             {
                 "role": "user",
@@ -114,10 +117,10 @@ def getSusansShortOpinion(message, historyList):
                 "role": "system",
                 "content": "You will never use quotation marks in your responses "
             },
-            {
-                "role": "system",
-                "content": "The chat history so far is: " + history
-            },
+            # {
+            #     "role": "system",
+            #     "content": "The chat history so far is: " + history
+            # },
             # Set a user message for the assistant to respond to.
             {
                 "role": "user",
